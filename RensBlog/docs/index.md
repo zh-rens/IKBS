@@ -22,7 +22,5 @@ features:
   - title: Static-Electricty
     details: 静电：身边看不见的"小闪电"
     link: /Static-Electricty
-  - title: The First Complaint
-    details: 教学生涯接到的第一起投诉
-    link: /First-Complaint
+
 ---
