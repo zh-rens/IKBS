@@ -8,6 +8,7 @@ export default defineConfig({
     ['link', { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css' }]
   ],
   markdown: {
+    theme: 'vitesse-dark',
     config: (md) => {
       md.inline.ruler.after('escape', 'math_inline', (state: any, silent: boolean) => {
         if (state.src.charCodeAt(state.pos) !== 0x24) return false
@@ -62,11 +63,29 @@ export default defineConfig({
     }
   },
   themeConfig: {
+    logo: '/logo.svg',
+    siteTitle: 'RENSBLOG',
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Examples', link: '/markdown-examples' },
+      { text: 'My Life', link: '/MyLife' },
       { text: 'Articles', link: '/Articles' },
     ],
+    search: {
+      provider: 'local',
+      options: {
+        detailedView: true,
+        translations: {
+          button: {
+            buttonText: '搜索',
+            buttonAriaLabel: '搜索'
+          },
+          modal: {
+            noResultsText: '没有找到相关结果',
+            resetButtonTitle: '清除查询条件'
+          }
+        }
+      }
+    },
     aside: 'left',
     outline: {
       level: [2, 3],

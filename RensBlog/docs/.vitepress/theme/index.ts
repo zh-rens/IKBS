@@ -4,6 +4,8 @@ import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import './style.css'
 import Comment from './components/Comment.vue'
+import HomeHero from './components/HomeHero.vue'
+import HomeDashboard from './components/HomeDashboard.vue'
 
 // 导航栏滚动隐藏逻辑
 function useScrollNav() {
@@ -61,7 +63,8 @@ const CustomLayout = {
 export default {
   extends: DefaultTheme,
   Layout: CustomLayout,
-  enhanceApp({ app, router, siteData }) {
-    // ...
+  enhanceApp({ app }) {
+    app.component('HomeHero', HomeHero)
+    app.component('HomeDashboard', HomeDashboard)
   }
 } satisfies Theme
