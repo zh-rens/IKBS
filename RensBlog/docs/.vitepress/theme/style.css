@@ -27,6 +27,9 @@
   --kb-text-2: #555e6b;
   --kb-text-3: #8a94a3;
   --kb-title: #163a66;
+  --kb-article-text: #26364a;
+  --kb-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong",
+    SimSun, Georgia, "Times New Roman", serif;
 
   --kb-radius: 10px;
   --kb-shadow: 0 1px 2px rgba(22, 58, 102, 0.04);
@@ -58,6 +61,7 @@
   --kb-text-2: #a4b1c2;
   --kb-text-3: #7b8798;
   --kb-title: #e3ecf8;
+  --kb-article-text: #d7e7f2;
 
   --kb-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   --kb-shadow-hover: 0 4px 18px rgba(0, 0, 0, 0.35);
@@ -165,6 +169,66 @@ body {
 
 .VPHome {
   margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  background-color: #f2f7fb;
+
+  /* 首页采用参考页的冷白底、深蓝标题与灰蓝正文，强调色仍沿用站内青蓝 */
+  --kb-primary: #0f4c81;
+  --kb-primary-hover: #0a355c;
+  --kb-accent: #2374ab;
+  --kb-accent-ring: rgba(35, 116, 171, 0.12);
+
+  --kb-bg: #f2f7fb;
+  --kb-surface: #ffffff;
+  --kb-surface-soft: #eef6fb;
+  --kb-selected: #e8f2f9;
+
+  --kb-border: #d6e4ee;
+  --kb-border-strong: #c9ddea;
+
+  --kb-text: #102a43;
+  --kb-text-2: #52677a;
+  --kb-text-3: #7d92a6;
+  --kb-title: #0a2f55;
+
+  --kb-shadow: 0 14px 34px rgba(15, 42, 67, 0.08);
+  --kb-shadow-hover: 0 18px 40px rgba(15, 42, 67, 0.12);
+
+  --kb-hero-bg:
+    radial-gradient(circle at 12% 18%, rgba(35, 116, 171, 0.1), transparent 31%),
+    radial-gradient(circle at 88% 0%, rgba(35, 116, 171, 0.08), transparent 28%),
+    #f2f7fb;
+}
+
+.dark .VPHome {
+  background-color: #071827;
+
+  --kb-bg: #071827;
+  --kb-surface: #0d2235;
+  --kb-surface-soft: #0a1b2b;
+  --kb-selected: rgba(126, 182, 230, 0.16);
+
+  --kb-border: #214056;
+  --kb-border-strong: #2b5068;
+
+  --kb-text: #e6f4fb;
+  --kb-text-2: #91aec0;
+  --kb-text-3: #6f8ea3;
+  --kb-title: #e6f4fb;
+
+  --kb-primary: #2d6ea8;
+  --kb-primary-hover: #3a82bf;
+  --kb-accent: #82b9e8;
+  --kb-accent-ring: rgba(130, 185, 232, 0.18);
+
+  --kb-shadow: 0 16px 38px rgba(0, 0, 0, 0.3);
+  --kb-shadow-hover: 0 20px 46px rgba(0, 0, 0, 0.4);
+
+  --kb-hero-bg:
+    radial-gradient(circle at 12% 18%, rgba(130, 185, 232, 0.12), transparent 31%),
+    radial-gradient(circle at 88% 0%, rgba(130, 185, 232, 0.1), transparent 28%),
+    #071827;
 }
 
 /* 正文页面的科研化排版微调 */
@@ -199,11 +263,7 @@ body {
 
 .VPNav {
   background-color: var(--kb-surface);
-  transition: transform 0.3s ease, background-color 0.3s ease;
-}
-
-.VPNav.nav-hidden {
-  transform: translateY(-100%);
+  transition: background-color 0.3s ease;
 }
 
 .VPNavBar,
@@ -506,5 +566,262 @@ body {
 .articles-page .VPDoc:not(.has-sidebar) .content,
 .articles-page .VPDoc:not(.has-sidebar) .container {
   max-width: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 10. 文章阅读页：左侧目录 + 窄栏长文
+ * -------------------------------------------------------------------------- */
+
+.VPDoc.has-aside {
+  padding: 34px 24px 72px;
+}
+
+.VPDoc.has-aside .container {
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.VPDoc.has-aside .aside {
+  display: none;
+  order: 1;
+  flex: 0 0 230px;
+  width: 230px;
+  max-width: 230px;
+  padding: 0;
+}
+
+.VPDoc.has-aside .aside-curtain {
+  display: none;
+}
+
+.VPDoc.has-aside .aside-container {
+  position: fixed;
+  top: 0;
+  width: 230px;
+  height: 100vh;
+  padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 34px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.VPDoc.has-aside .aside-container::-webkit-scrollbar {
+  display: none;
+}
+
+.VPDoc.has-aside .content {
+  order: 2;
+  flex: 1;
+  min-width: 0;
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+}
+
+.VPDoc.has-aside .content-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .VPDoc.has-aside .aside {
+    display: block;
+  }
+
+  .VPLocalNav {
+    display: none !important;
+  }
+}
+
+/* 目录样式：沿用参考页的左侧细线与浅蓝选中态 */
+.VPDocAsideOutline .content {
+  border-left: 1px solid var(--kb-border);
+  padding-left: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.VPDocAsideOutline .outline-marker {
+  display: none;
+}
+
+.VPDocAsideOutline .outline-title {
+  margin: 0 0 12px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--kb-text-3);
+}
+
+.VPDocAsideOutline .outline-link {
+  display: block;
+  margin-left: -1px;
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--kb-radius) var(--kb-radius) 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  color: var(--kb-text-2);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.VPDocAsideOutline .outline-link:hover {
+  background: var(--kb-selected);
+  color: var(--kb-primary);
+}
+
+.VPDocAsideOutline .outline-link.active {
+  background: var(--kb-selected);
+  border-left-color: var(--kb-primary);
+  color: var(--kb-primary);
+  font-weight: 600;
+}
+
+/* 页面顶部尚未产生 active 时，高亮首个目录项 */
+.VPDocAsideOutline
+  .VPDocOutlineItem.root:not(:has(.outline-link.active))
+  > li:first-child
+  > .outline-link {
+  background: var(--kb-selected);
+  border-left-color: var(--kb-primary);
+  color: var(--kb-primary);
+  font-weight: 600;
+}
+
+.VPDocOutlineItem.nested {
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+.VPDocOutlineItem .outline-link.nested {
+  padding-left: 12px;
+}
+
+/* 正文排版：隐藏原生 H1，由 ArticleHeader 统一呈现 */
+.VPDoc.has-aside .vp-doc h1 {
+  display: none;
+}
+
+.VPDoc.has-aside .vp-doc {
+  font-family: var(--kb-serif);
+  font-size: 17px;
+  line-height: 1.86;
+  color: var(--kb-article-text);
+}
+
+.VPDoc.has-aside .vp-doc p {
+  margin: 0 0 1.35em;
+  line-height: 1.86;
+}
+
+.VPDoc.has-aside .vp-doc ul,
+.VPDoc.has-aside .vp-doc ol {
+  margin: 0 0 1.35em;
+  padding-left: 1.45em;
+}
+
+.VPDoc.has-aside .vp-doc li {
+  margin: 0.45em 0;
+  line-height: 1.8;
+}
+
+.VPDoc.has-aside .vp-doc h2 {
+  position: relative;
+  margin: 2.15em 0 0.85em;
+  padding: 0 0 0 16px;
+  border-top: none;
+  font-family: var(--vp-font-family-base);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--kb-primary);
+}
+
+.VPDoc.has-aside .vp-doc h2::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--kb-primary);
+  transform: translateY(-50%);
+}
+
+.VPDoc.has-aside .vp-doc h3 {
+  margin: 1.7em 0 0.6em;
+  font-family: var(--vp-font-family-base);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--kb-text);
+}
+
+.VPDoc.has-aside .vp-doc strong {
+  color: var(--kb-text);
+  font-weight: 700;
+}
+
+.VPDoc.has-aside .vp-doc a {
+  color: var(--kb-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.VPDoc.has-aside .vp-doc blockquote {
+  margin: 1.7em 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--kb-accent);
+  border-radius: 0 var(--kb-radius) var(--kb-radius) 0;
+  background: var(--kb-surface-soft);
+  font-size: 16px;
+}
+
+.VPDoc.has-aside .vp-doc img {
+  border: 1px solid var(--kb-border);
+  border-radius: var(--kb-radius);
+}
+
+.VPDoc.has-aside .vp-doc .header-anchor {
+  display: none;
+}
+
+.VPDoc.has-aside .vp-doc table {
+  font-family: var(--vp-font-family-base);
+  font-size: 15px;
+}
+
+@media (max-width: 1023px) {
+  .VPDoc.has-aside {
+    padding: 24px 24px 72px;
+  }
+}
+
+@media (max-width: 720px) {
+  .VPDoc.has-aside {
+    padding: 16px 20px 64px;
+  }
+
+  .VPDoc.has-aside .vp-doc {
+    font-size: 16px;
+  }
+
+  .VPDoc.has-aside .vp-doc h2 {
+    font-size: 22px;
+  }
+
+  .VPDoc.has-aside .vp-doc h3 {
+    font-size: 18px;
+  }
 }
 

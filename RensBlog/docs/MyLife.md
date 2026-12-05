@@ -1,7 +1,8 @@
 ---
 title: My Life
-aside: false
-outline: false
+tags: [随笔, 生活]
+readingTime: 6
+breadcrumb: My Life / 日记与目标
 ---
 
 # My Life

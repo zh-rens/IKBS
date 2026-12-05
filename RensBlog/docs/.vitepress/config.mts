@@ -1,5 +1,27 @@
 import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import katex from 'katex'
+
+// 按中文 350 字/分钟、英文 200 词/分钟估算阅读时长
+function estimateReadingMinutes(source: string): number {
+  const body = source.startsWith('---')
+    ? source.replace(/^---[\s\S]*?\n---/, '')
+    : source
+
+  const plain = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/~~~[\s\S]*?~~~/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_~|\-]+/g, ' ')
+
+  const cjk = (plain.match(/[\u3400-\u9fff]/g) || []).length
+  const words = (plain.match(/[A-Za-z0-9]+/g) || []).length
+  return Math.max(1, Math.ceil(cjk / 350 + words / 200))
+}
 
 export default defineConfig({
   title: "RENSBLOG",
@@ -62,6 +84,21 @@ export default defineConfig({
       }
     }
   },
+  transformPageData(pageData, ctx) {
+    const fm = pageData.frontmatter
+    if (fm.layout === 'home' || fm.aside === false) return
+    if (!pageData.filePath || !pageData.filePath.endsWith('.md')) return
+
+    const existing = fm.readingTime ?? fm.reading_time
+    if (existing !== undefined && existing !== null && String(existing).trim() !== '') return
+
+    try {
+      const file = join(ctx.siteConfig.srcDir, pageData.filePath)
+      fm.readingTime = estimateReadingMinutes(readFileSync(file, 'utf-8'))
+    } catch {
+      fm.readingTime = 1
+    }
+  },
   themeConfig: {
     logo: '/logo.svg',
     siteTitle: 'RENSBLOG',
@@ -88,7 +125,7 @@ export default defineConfig({
     },
     aside: 'left',
     outline: {
-      level: [2, 3],
+      level: 2,
       label: '本页目录'
     },
     sidebar: undefined,

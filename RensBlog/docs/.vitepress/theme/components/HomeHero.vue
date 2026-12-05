@@ -82,27 +82,29 @@ function onSearchKeydown(event: KeyboardEvent) {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--kb-accent);
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  color: var(--kb-primary);
   text-transform: uppercase;
 }
 
 .kb-hero__dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--kb-accent);
+  background: var(--kb-primary);
+  box-shadow: 0 0 0 5px var(--kb-accent-ring);
 }
 
 .kb-hero__title {
-  margin: 0;
-  font-size: 44px;
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  max-width: 780px;
+  margin: 0 0 18px;
+  font-size: clamp(36px, 5.2vw, 60px);
+  line-height: 1.06;
+  font-weight: 850;
+  letter-spacing: -0.045em;
   color: var(--kb-title);
 }
 
@@ -111,9 +113,10 @@ function onSearchKeydown(event: KeyboardEvent) {
 }
 
 .kb-hero__tagline {
-  margin: 16px 0 0;
-  font-size: 14px;
-  line-height: 1.8;
+  max-width: 720px;
+  margin: 0 0 26px;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.82;
   color: var(--kb-text-2);
 }
 
@@ -123,8 +126,8 @@ function onSearchKeydown(event: KeyboardEvent) {
   gap: 10px;
   width: 100%;
   max-width: 640px;
-  height: 48px;
-  margin-top: 28px;
+  height: 52px;
+  margin-top: 0;
   padding: 0 6px 0 16px;
   background: var(--kb-surface);
   border: 1px solid var(--kb-border-strong);
@@ -154,7 +157,7 @@ function onSearchKeydown(event: KeyboardEvent) {
   outline: none;
   background: transparent;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--kb-text);
   cursor: text;
 }
@@ -165,14 +168,14 @@ function onSearchKeydown(event: KeyboardEvent) {
 
 .kb-search-btn {
   flex-shrink: 0;
-  height: 36px;
+  height: 38px;
   padding: 0 20px;
   border: none;
   border-radius: calc(var(--kb-radius) - 2px);
   background: var(--kb-primary);
   color: var(--kb-on-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -186,7 +189,7 @@ function onSearchKeydown(event: KeyboardEvent) {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 .kb-btn {
@@ -236,19 +239,19 @@ function onSearchKeydown(event: KeyboardEvent) {
 
 @media (max-width: 640px) {
   .kb-hero__title {
-    font-size: 32px;
+    font-size: 34px;
   }
 
   .kb-hero__tagline {
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .kb-hero__search {
-    height: 44px;
+    height: 46px;
   }
 
   .kb-search-btn {
-    height: 32px;
+    height: 34px;
     padding: 0 14px;
   }
 

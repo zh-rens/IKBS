@@ -177,12 +177,13 @@ const lifeGoals = extractSection(myLifeRaw, 'goals')
 }
 
 .kb-panel__title {
-  margin: 0;
-  padding: 0 8px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--kb-text);
+  margin: 2px 8px 10px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kb-text-3);
 }
 
 .kb-catalog {
@@ -203,6 +204,7 @@ const lifeGoals = extractSection(myLifeRaw, 'goals')
   background: transparent;
   font-family: inherit;
   font-size: 14px;
+  font-weight: 600;
   color: var(--kb-text-2);
   text-align: left;
   cursor: pointer;
@@ -224,13 +226,13 @@ const lifeGoals = extractSection(myLifeRaw, 'goals')
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 22px;
+  min-width: 24px;
   height: 20px;
   padding: 0 7px;
   border-radius: 999px;
   background: var(--kb-surface-soft);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 800;
   color: var(--kb-text-3);
 }
 
@@ -244,13 +246,14 @@ const lifeGoals = extractSection(myLifeRaw, 'goals')
 }
 
 .kb-hint .kb-panel__title {
-  padding: 0 0 8px;
+  margin: 0 0 8px;
+  padding: 0;
 }
 
 .kb-hint__text {
   margin: 0 0 14px;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 12.5px;
+  line-height: 1.65;
   color: var(--kb-text-2);
 }
 
@@ -286,16 +289,16 @@ const lifeGoals = extractSection(myLifeRaw, 'goals')
 
 .kb-section-title {
   margin: 0;
-  font-size: 22px;
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--kb-text);
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--kb-title);
 }
 
 .kb-section-desc {
-  margin: 6px 0 0;
-  font-size: 13px;
+  margin: 5px 0 0;
+  font-size: 13.5px;
   line-height: 1.6;
   color: var(--kb-text-2);
 }
@@ -342,9 +345,10 @@ const lifeGoals = extractSection(myLifeRaw, 'goals')
 
 .kb-article-card__title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
   color: var(--kb-text);
 }
 
@@ -354,8 +358,8 @@ const lifeGoals = extractSection(myLifeRaw, 'goals')
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: 13.5px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.72;
   color: var(--kb-text-2);
 }
 
