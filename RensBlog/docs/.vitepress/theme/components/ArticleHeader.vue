@@ -36,7 +36,6 @@ const tags = computed<string[]>(() => {
     ? categories.find((item) => item.key === article.value!.category)?.name
     : ''
   if (category) return [category]
-  if (/api/i.test(relativePath.value)) return ['API']
   return ['文章']
 })
 
@@ -71,8 +70,11 @@ onMounted(() => {
 const date = computed(() => {
   const raw = frontmatter.value.date
   if (!raw) return ''
-  if (raw instanceof Date) return raw.toISOString().slice(0, 10)
-  return String(raw)
+  if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10)
+  const value = raw instanceof Date ? raw : new Date(String(raw))
+  if (Number.isNaN(value.getTime())) return String(raw)
+  const pad = (number: number) => String(number).padStart(2, '0')
+  return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`
 })
 
 const breadcrumb = computed(() => {

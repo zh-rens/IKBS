@@ -1,49 +1,21 @@
 <script setup lang="ts">
-interface Article {
-  date: string
-  title: string
-  link: string
-}
+import { computed } from 'vue'
+import { articles, categories } from '../data/articles'
 
-interface Category {
-  key: string
-  name: string
-  articles: Article[]
-}
-
-const categories: Category[] = [
-  {
-    key: 'personal',
-    name: '个人想法',
-    articles: [
-      { date: '2026-10-30', title: '关于我对同性恋的思考', link: '/homosex' },
-      { date: '2026-09-29', title: '留学信息汇总', link: '/StudyAbroad/留学信息汇总' },
-      { date: '2026-09-16', title: '关于我接到的第一起投诉', link: '/First-Complaint' },
-      { date: '2026-09-09', title: '我的学习生涯', link: '/My-Study-career' }
-    ]
-  },
-  {
-    key: 'tech',
-    name: '技术文章',
-    articles: [
-      { date: '2026-09-10', title: '如何用 VitePress 搭建博客', link: '/Workflow-about-Establishing-Blog' }
-    ]
-  },
-  {
-    key: 'teaching',
-    name: '教学资料',
-    articles: [
-      { date: '2026-10-01', title: '初中物理易错点汇总', link: '/Teacher/易错点汇总' },
-      { date: '2026-10-01', title: '初中物理考点汇总', link: '/Teacher/考点汇总' },
-      { date: '2026-09-13', title: 'Static-Electricty：静电', link: '/Static-Electricty' }
-    ]
-  }
-]
+// 与首页共用同一份构建期文章数据，避免第二份手工清单
+const groups = computed(() =>
+  categories
+    .filter((category) => category.key !== 'all')
+    .map((category) => ({
+      ...category,
+      articles: articles.filter((article) => article.category === category.key)
+    }))
+)
 </script>
 
 <template>
   <div class="article-categories">
-    <div v-for="cat in categories" :key="cat.key" class="cat-card">
+    <div v-for="cat in groups" :key="cat.key" class="cat-card">
       <div class="cat-title">{{ cat.name }}</div>
       <table class="cat-table">
         <thead>

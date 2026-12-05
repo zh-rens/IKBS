@@ -5,15 +5,13 @@ import { articles } from '../data/articles'
 
 const { page } = useData()
 
-// 阅读顺序：My Life → 文章列表 → VitePress 示例文档
+// 阅读顺序：My Life → 按日期排列的文章
 const readingOrder = [
   { title: 'My Life', link: '/MyLife' },
   ...articles.map((article) => ({
     title: article.title,
     link: article.link
-  })),
-  { title: 'Runtime API Examples', link: '/api-examples' },
-  { title: 'Runtime API Examples', link: '/API-Examplr' }
+  }))
 ]
 
 const currentIndex = computed(() => {
