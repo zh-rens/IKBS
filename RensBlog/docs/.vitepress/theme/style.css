@@ -175,3 +175,13 @@
   padding-top: 24px;
   border-top: 1px solid var(--vp-c-divider);
 }
+
+/**
+ * Component: Articles 页（三列分类表格）铺满正文宽度
+ * -------------------------------------------------------------------------- */
+/* VitePress 默认在无侧边栏时把 .content 限宽到 752px / 784px，
+   导致三列表格被挤在中间。仅对 Articles 页解除该限制。 */
+.articles-page .VPDoc:not(.has-sidebar) .content,
+.articles-page .VPDoc:not(.has-sidebar) .container {
+  max-width: none !important;
+}

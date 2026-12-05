@@ -1,21 +1,16 @@
 ---
 title: 全部文章
+outline: false
+aside: false
+pageClass: articles-page
 ---
+
 # 全部文章
 
 这里收录了本站所有文章。
 
-## 2026 年
+<script setup>
+import ArticleCategories from './.vitepress/theme/components/ArticleCategories.vue'
+</script>
 
-| 日期       | 标题                                                          | 标签                   |
-| :--------- | :------------------------------------------------------------ | :--------------------- |
-| 2026-10-30 | [关于我对同性恋的思考](/homosex)                               | `性别` `思考`      |
-| 2026-10-01 | [初中物理易错点汇总](/Teacher/易错点汇总)                      | `物理` `考点`      |
-| 2026-10-01 | [初中物理考点汇总](/Teacher/考点汇总)                          | `物理` `考点`      |
-| 2026-09-29 | [留学信息汇总](StudyAbroad/留学信息汇总)                       | `留学` `出国`      |
-| 2026-09-13 | [Static-Electricty：静电](/Static-Electricty)                  | `物理` `科普`      |
-| 2026-09-10 | [如何用 VitePress 搭建博客](/Workflow-about-Establishing-Blog) | `教程` `VitePress` |
-| 2026-09-09 | [我的学习生涯](/My-Study-career)                               | `学习 ` `人生`     |
-|            |                                                               |                        |
-
-## 2025 年
+<ArticleCategories />
