@@ -5,7 +5,6 @@ description: 创建这个博客的流程，以及遇到的一些坑~
 date: 2026-09-10
 category: tech
 ---
-
 # 我的博客建设流程
 
 ## 前置介绍1：文件目录及其作用
@@ -470,7 +469,6 @@ npm run docs:preview
 **原理**：`docs:preview` 对应 `vitepress preview docs` 命令，启动一个本地服务器预览构建后的静态文件，效果与线上部署一致，用于在部署前做最终检查。
 
 按照以上步骤，你已经成功在 VS Code 中基于 **npm** 搭建了一个完整的 VitePress 博客项目，并理解了每一步背后的原理。现在可以开始自由写作了！
-
 
 ## 附录：
 
